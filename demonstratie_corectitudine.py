@@ -38,6 +38,9 @@ care primește o listă de două elemente și returnează un număr real
 Postcondiții:
 - Returnează o listă de obiecte de tip Particula, fiecare având atributele x, y, 
     fitness și optim_personal inițializat corespunzător
+
+Invariant:
+(I) : roi
 """
 
 
@@ -96,6 +99,31 @@ P -> {P0} (sunt citiți parametrii de intrare)
 P -> Q
 
 
-DEMONSTRAȚIE INVARIANT:
+DEMONSTRAȚIE INVARIANT (inducție matematică):
 
+Presupunem că P(k) reprezintă faptul că roi conține k particule corecte.
+Demonstrăm că P(k+1) este adevărată: roi conține k+1 particule corecte.
+
+Pas 0: înainte de buclă roi = [], deci P(0) este adevărată (nu avem nicio particulă).
+
+Pas k+1: se creează particula p:
+    - p.x = random.uniform(x_min, x_max), deci x_min <= p.x <= x_max
+    - p.y = random.uniform(y_min, y_max), deci y_min <= p.y <= y_max
+    - p.fitness = functie_obiectiv([p.x, p.y])
+    - pnou are aceleași x, y, fitness ca p, deci p.optim_personal este corect
+Deci p este corectă. La lista roi, pe care am presupus-o adevărată în P(k),
+adăugăm p. Deci vom avea k+1 particule corecte în roi.
+
+Deci P(k) implică P(k+1) => P(n) adevărată oricare ar fi n >= 1,
+adică la final roi conține n = numar_particule particule corecte.
+
+
+FINITUDINE:
+
+T(k) = n - k - 1, strict descrescătoare deoarece k crește constant (k += 1)
+T(k+1) - T(k) = (n - (k+1) - 1) - (n - k - 1) = n - k - 1 - 1 - n + k + 1 = -1 < 0
+=> T(k+1) < T(k), adică la pasul următor valoarea scade, deci funcția este descrescătoare.
+Cum k < n, k poate fi maxim n-1, deci T(n-1) = n - (n-1) - 1 = 0,
+deci funcția ajunge la 0, adică este descrescătoare și finită.
+Bucla se execută de exact n ori.
 """
