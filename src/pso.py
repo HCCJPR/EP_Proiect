@@ -64,11 +64,11 @@ def creeaza_particula(problema):
 
 def initializare(problema, parametri):
     if parametri.numar_particule <= 0:
-        return 1
+        return []
     if problema.x_min > problema.x_max:
-        return 2
+        return []
     if problema.y_min > problema.y_max:
-        return 3
+        return []
     
     roi = []
     k = 0

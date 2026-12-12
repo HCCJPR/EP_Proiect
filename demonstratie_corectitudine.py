@@ -53,16 +53,16 @@ def initializare(problema, parametri):
     # {P2}
     if parametri.numar_particule <= 0: # c1
         # {P3}
-        return 1
+        return []
     
     # {P4}
     if problema.x_min > problema.x_max: # c2
         # {P5}
-        return 2
+        return []
     # {P6}
     if problema.y_min > problema.y_max: # c3
         # {P7}
-        return 3
+        return []
     
     # {I}
     while k < parametri.numar_particule: # c4
