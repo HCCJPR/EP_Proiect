@@ -62,14 +62,28 @@ def creeaza_particula(problema):
     p.optim_personal = copie(p)
     return p
 
-
 def initializare(problema, parametri):
+    if parametri.numar_particule <= 0:
+        return 1
+    if problema.x_min > problema.x_max:
+        return 2
+    if problema.y_min > problema.y_max:
+        return 3
+    
     roi = []
     k = 0
     while k < parametri.numar_particule:
-        p = creeaza_particula(problema)
+        p = Particula()
+        p.x = random.uniform(problema.x_min, problema.x_max)
+        p.y = random.uniform(problema.y_min, problema.y_max)
+        p.fitness = problema.functie_obiectiv([p.x, p.y])
+        pnou = Particula()  
+        pnou.x = p.x
+        pnou.y = p.y
+        pnou.fitness = p.fitness
+        p.optim_personal = pnou
         roi.append(p)
-        k = k + 1
+        k += 1
     return roi
 
 
